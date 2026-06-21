@@ -125,22 +125,9 @@ Open both in separate tabs (or two devices on the same machine) to see the live 
 
 ---
 
-## Deploy (free, WebSocket-friendly)
+## Deployed Website
 
-Any host that supports persistent WebSocket connections works. **Render** is the simplest:
-
-1. Push this folder to a GitHub repo.
-2. On [Render](https://render.com) → **New → Web Service** → connect the repo.
-3. Settings:
-   - **Build command:** `npm install`
-   - **Start command:** `npm start`
-   - Environment: Node. (The server reads `process.env.PORT` automatically.)
-4. Deploy. Your live links become `https://<your-app>.onrender.com/receptionist.html` and `/waiting.html`.
-
-> Railway, Fly.io, and Glitch work the same way — they all support Socket.IO out of the box.
-> Plain static hosts (GitHub Pages, Netlify) will **not** work because they can't run the Node socket server.
-
----
+https://queue-cure-i576.onrender.com/
 
 ## Testing
 
