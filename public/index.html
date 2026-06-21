@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Queue Cure — Clinic Token Queue</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    .home { display:grid; gap:18px; max-width:760px; margin:0 auto; }
+    @media (min-width:720px){ .home.cols{ grid-template-columns:1fr 1fr; } }
+    .home a.card { text-decoration:none; color:inherit; display:block; transition:transform .08s, border-color .15s; }
+    .home a.card:hover { transform:translateY(-2px); border-color:var(--accent); }
+    .home .big-emoji { font-size:40px; }
+    .lead { color:var(--muted); max-width:640px; margin:6px auto 26px; text-align:center; line-height:1.6; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand"><span class="dot"></span> Queue&nbsp;Cure
+        <small>Real-time clinic token queue</small>
+      </div>
+      <span class="pill connected"><span class="live"></span> Live over Socket.IO</span>
+    </div>
+
+    <h1 style="text-align:center; margin:10px 0 0;">Pick a screen</h1>
+    <p class="lead">Two views, one source of truth. The moment the receptionist taps
+      <strong>Call Next</strong>, every waiting-room screen updates — no refresh.</p>
+
+    <div class="home cols">
+      <a class="card" href="/receptionist.html">
+        <div class="big-emoji">🩺</div>
+        <h2>Receptionist</h2>
+        <p class="hint">Add patients, set average consult time, and call the next token.
+          Built to be fast and hard to misclick.</p>
+      </a>
+      <a class="card" href="/waiting.html">
+        <div class="big-emoji">📺</div>
+        <h2>Waiting room</h2>
+        <p class="hint">Big "now serving" board. Patients can enter their token to see
+          how many are ahead and their live estimated wait.</p>
+      </a>
+    </div>
+
+    <p class="lead" style="margin-top:30px;">Open both in separate tabs (or two devices) to see the live sync.</p>
+  </div>
+</body>
+</html>

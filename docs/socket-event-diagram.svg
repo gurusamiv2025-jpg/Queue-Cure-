@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1060" font-family="Inter, Segoe UI, system-ui, sans-serif">
+  <defs>
+    <marker id="arrowR" markerWidth="11" markerHeight="11" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#334155"/></marker>
+    <marker id="arrowL" markerWidth="11" markerHeight="11" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#334155"/></marker>
+  </defs>
+  <style>
+    .title{font-size:26px;font-weight:800;fill:#0b1220}
+    .subtitle{font-size:14px;fill:#64748b}
+    .actor{font-size:14px;font-weight:700;fill:#ffffff}
+    .actorsub{font-size:11px;fill:#e2e8f0}
+    .msg{font-size:13px}
+    .msg.bold{font-weight:700;font-size:13.5px}
+    .note{font-size:12.5px;fill:#3730a3;font-weight:600}
+    .section{font-size:13px;font-weight:800;fill:#0b1220;letter-spacing:.3px}
+    .legend{font-size:12px;fill:#475569}
+  </style>
+  <rect x="0" y="0" width="1200" height="1060" fill="#ffffff"/>
+  <text x="40" y="38" class="title">Queue Cure '26 — Socket Event Flow</text>
+  <line x1="150" y1="96" x2="150" y2="990" stroke="#cbd5e1" stroke-width="2"/><rect x="55" y="40" width="190" height="56" rx="12" fill="#2563eb"/><text x="150" y="64" text-anchor="middle" class="actor">Receptionist</text><text x="150" y="82" text-anchor="middle" class="actorsub">screen</text><rect x="55" y="990" width="190" height="34" rx="10" fill="#2563eb" opacity="0.92"/><text x="150" y="1012" text-anchor="middle" class="actor">Receptionist</text><line x1="470" y1="96" x2="470" y2="990" stroke="#cbd5e1" stroke-width="2"/><rect x="375" y="40" width="190" height="56" rx="12" fill="#0f766e"/><text x="470" y="64" text-anchor="middle" class="actor">Socket.IO Server</text><text x="470" y="82" text-anchor="middle" class="actorsub">single source of truth</text><rect x="375" y="990" width="190" height="34" rx="10" fill="#0f766e" opacity="0.92"/><text x="470" y="1012" text-anchor="middle" class="actor">Socket.IO Server</text><line x1="760" y1="96" x2="760" y2="990" stroke="#cbd5e1" stroke-width="2"/><rect x="665" y="40" width="190" height="56" rx="12" fill="#7c3aed"/><text x="760" y="64" text-anchor="middle" class="actor">In-memory Queue</text><text x="760" y="82" text-anchor="middle" class="actorsub">state</text><rect x="665" y="990" width="190" height="34" rx="10" fill="#7c3aed" opacity="0.92"/><text x="760" y="1012" text-anchor="middle" class="actor">In-memory Queue</text><line x1="1040" y1="96" x2="1040" y2="990" stroke="#cbd5e1" stroke-width="2"/><rect x="945" y="40" width="190" height="56" rx="12" fill="#b45309"/><text x="1040" y="64" text-anchor="middle" class="actor">Waiting-room</text><text x="1040" y="82" text-anchor="middle" class="actorsub">screen(s)</text><rect x="945" y="990" width="190" height="34" rx="10" fill="#b45309" opacity="0.92"/><text x="1040" y="1012" text-anchor="middle" class="actor">Waiting-room</text>
+  <rect x="40" y="124" width="1120" height="26" rx="6" fill="#eef2f7" stroke="#dbe3ee"/>
+  <text x="60" y="142" class="section">1 · On connect — every screen is handed the current truth</text>
+  <line x1="150" y1="188" x2="463" y2="188" stroke="#334155" stroke-width="2"  marker-end="url(#arrowR)"/>
+  <text x="310" y="179" text-anchor="middle" class="msg" fill="#334155">connection</text>
+  <line x1="470" y1="234" x2="157" y2="234" stroke="#0f766e" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrowL)"/>
+  <text x="310" y="225" text-anchor="middle" class="msg" fill="#0f766e">state:update (snapshot)</text>
+  <line x1="1040" y1="280" x2="477" y2="280" stroke="#334155" stroke-width="2"  marker-end="url(#arrowL)"/>
+  <text x="755" y="271" text-anchor="middle" class="msg" fill="#334155">connection</text>
+  <line x1="470" y1="326" x2="1033" y2="326" stroke="#0f766e" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrowR)"/>
+  <text x="755" y="317" text-anchor="middle" class="msg" fill="#0f766e">state:update (snapshot)</text>
+  <rect x="40" y="354" width="1120" height="26" rx="6" fill="#eef2f7" stroke="#dbe3ee"/>
+  <text x="60" y="372" class="section">2 · Add patient</text>
+  <line x1="150" y1="418" x2="463" y2="418" stroke="#2563eb" stroke-width="2"  marker-end="url(#arrowR)"/>
+  <text x="310" y="409" text-anchor="middle" class="msg" fill="#2563eb">patient:add { name }</text>
+  <line x1="470" y1="464" x2="753" y2="464" stroke="#7c3aed" stroke-width="2"  marker-end="url(#arrowR)"/>
+  <text x="615" y="455" text-anchor="middle" class="msg" fill="#7c3aed">assign next token → push to queue</text>
+  <rect x="468" y="507" width="4" height="52" fill="#0f766e" opacity="0.0"/>
+  <line x1="470" y1="510" x2="157" y2="510" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arrowL)"/>
+  <line x1="470" y1="510" x2="1033" y2="510" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arrowR)"/>
+  <text x="470" y="501" text-anchor="middle" class="msg bold" fill="#0f766e">state:update  ▶ broadcast to ALL screens</text>
+  <rect x="40" y="538" width="1120" height="26" rx="6" fill="#eef2f7" stroke="#dbe3ee"/>
+  <text x="60" y="556" class="section">3 · Call Next — the core live-sync moment</text>
+  <line x1="150" y1="602" x2="463" y2="602" stroke="#2563eb" stroke-width="2"  marker-end="url(#arrowR)"/>
+  <text x="310" y="593" text-anchor="middle" class="msg" fill="#2563eb">queue:callNext {}</text>
+  <line x1="470" y1="648" x2="753" y2="648" stroke="#7c3aed" stroke-width="2"  marker-end="url(#arrowR)"/>
+  <text x="615" y="639" text-anchor="middle" class="msg" fill="#7c3aed">record real consult duration → shift next → nowServing</text>
+  <rect x="468" y="691" width="4" height="52" fill="#0f766e" opacity="0.0"/>
+  <line x1="470" y1="694" x2="157" y2="694" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arrowL)"/>
+  <line x1="470" y1="694" x2="1033" y2="694" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arrowR)"/>
+  <text x="470" y="685" text-anchor="middle" class="msg bold" fill="#0f766e">state:update  ▶ both screens flip to new token, no refresh</text>
+  <rect x="40" y="722" width="1120" height="26" rx="6" fill="#eef2f7" stroke="#dbe3ee"/>
+  <text x="60" y="740" class="section">4 · Patient checks personal wait (local, no server round-trip)</text>
+  <path d="M 1040 786 h 46 v 24 h -42" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrowL)"/>
+  <text x="1028" y="794" text-anchor="end" class="msg" fill="#334155">enter token → compute aheadCount &amp; estWait from last snapshot</text>
+  <rect x="40" y="828" width="1120" height="26" rx="6" fill="#eef2f7" stroke="#dbe3ee"/>
+  <text x="60" y="846" class="section">5 · Other desk actions broadcast the same way</text>
+  <line x1="150" y1="892" x2="463" y2="892" stroke="#2563eb" stroke-width="2"  marker-end="url(#arrowR)"/>
+  <text x="310" y="883" text-anchor="middle" class="msg" fill="#2563eb">config:setAvgTime · patient:remove · queue:undo</text>
+  <rect x="468" y="935" width="4" height="52" fill="#0f766e" opacity="0.0"/>
+  <line x1="470" y1="938" x2="157" y2="938" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arrowL)"/>
+  <line x1="470" y1="938" x2="1033" y2="938" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arrowR)"/>
+  <text x="470" y="929" text-anchor="middle" class="msg bold" fill="#0f766e">state:update  ▶ all screens stay in lockstep</text>
+  <text x="40" y="1038" class="legend">— solid: client → server emit    - - -: server → client broadcast (state:update)    Every mutation re-broadcasts the FULL snapshot; clients only render.</text>
+</svg>

@@ -1,0 +1,13 @@
+# One-click deploy config for Render (https://render.com).
+# In Render: New → Blueprint → connect this repo. It reads this file automatically.
+services:
+  - type: web
+    name: queue-cure
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"

@@ -1,0 +1,39 @@
+%% Queue Cure '26 — Socket event flow
+%% Renders on GitHub and in any Mermaid viewer.
+sequenceDiagram
+    autonumber
+    participant R as Receptionist screen
+    participant S as Node + Socket.IO server<br/>(single source of truth)
+    participant Q as In-memory queue
+    participant W as Waiting-room screen(s)
+
+    Note over R,W: On connect, every screen is handed the current snapshot
+    R->>S: connection
+    S-->>R: state:update (snapshot)
+    W->>S: connection
+    S-->>W: state:update (snapshot)
+
+    Note over R,Q: Add a patient
+    R->>S: patient:add { name }
+    S->>Q: assign next token, push to queue
+    S-->>R: state:update (broadcast to ALL)
+    S-->>W: state:update (broadcast to ALL)
+    S-->>R: ack { ok, token }
+
+    Note over R,Q: Call next — the core live-sync moment
+    R->>S: queue:callNext {}
+    S->>Q: record real duration of finished consult
+    S->>Q: shift next token -> nowServing
+    S-->>R: state:update (now serving = next)
+    S-->>W: state:update (now serving = next)
+    S-->>R: ack { ok, called }
+
+    Note over W: Patient enters their token locally
+    W->>W: compute aheadCount & estWait from last snapshot
+
+    Note over R,W: Other desk events broadcast the same way
+    R->>S: config:setAvgTime { minutes }
+    R->>S: patient:remove { token }
+    R->>S: queue:undo {}
+    S-->>R: state:update
+    S-->>W: state:update
